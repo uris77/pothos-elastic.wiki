@@ -197,6 +197,20 @@ export class ElasticsearchFieldBuilder<
 
 ```
 
+This __adds__ a `keyword` field builder but does not remove any of the default ones. With this plugin we can do:
+
+```typescript
+const builder = new SchemaBuilder(
+      {plugins: [ElastigraphPlugin]}
+    );
+
+    builder.elastigraphObject('Movie', {
+      fields: (t) => ({
+        title: t.keyword({ list: true, nullable: true }),
+      })
+    });
+```
+
 
 
 
