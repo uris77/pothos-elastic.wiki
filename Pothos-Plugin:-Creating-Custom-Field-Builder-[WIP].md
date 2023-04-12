@@ -161,7 +161,7 @@ type KeywordFieldOptions<
 	'resolve' | 'args' | 'type'  // These will be implemented in our custom field builder
 > 	& { list: IsList };  
   
-export class ElasticsearchFieldBuilder<  
+export class ElastigraphFieldBuilder<  
 	Types extends SchemaTypes,  
 	Shape = {}  
 > extends FieldBuilder<Types, Shape, 'Object'> {  
