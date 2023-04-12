@@ -51,4 +51,35 @@ SchemaBuilder.registerPlugin(pluginName, ElasticsearchPlugin);
 
 ```
 
+## Create the PothosSchemaTypes Namespace
+Pothos requires that we define the interfaces for our plugin in a namespace called `PothosSchemaTypes`. These are defined in the `global-types.ts` file. Inside this namespace we define the interfaces for our option types, schema builders, and custom types:
+
+```typescript
+declare global {
+   export namespace PothosSchemaTypes {
+
+	export interface Plugins<Types extends SchemaTypes> {
+		// There is a weird circular dependency here. The index.ts 
+		// depends on this file, and this file also depends on
+		// index.ts.
+		elastigraph: ElastigraphPlugin
+	}
+
+        // We can add an interface that gives pothos some hints about what kind of 
+builder we are creating:  
+        export interface PothosKindToGraphQLType {
+	  ElastigraphObject: 'Object';
+        }
+
+   
+   }
+
+}
+
+```
+
+
+
+
+
 
